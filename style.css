@@ -1,0 +1,123 @@
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+}
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+.card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  border-color: rgba(16, 185, 129, 0.2);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: #10b981;
+  color: white;
+}
+.btn-primary:hover {
+  background: #059669;
+}
+.btn-outline {
+  background: transparent;
+  color: #10b981;
+  border: 2px solid #10b981;
+}
+.btn-outline:hover {
+  background: #10b981;
+  color: white;
+}
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+.icon {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+}
+.icon-sm {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+}
+.nav-link {
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: #10b981;
+}
+
+/* Dark mode styles */
+.dark body {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.dark .bg-white\/80 {
+  background-color: rgba(15, 23, 42, 0.8);
+}
+
+.dark .card {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.dark .card:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.dark .badge {
+  background: #334155;
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+.dark .text-foreground {
+  color: #f8fafc;
+}
+
+.dark .text-muted-foreground {
+  color: #94a3b8;
+}
+
+.dark .bg-muted\/30 {
+  background-color: rgba(30, 41, 59, 0.3);
+}
+
+.dark .border-border {
+  border-color: #334155;
+}

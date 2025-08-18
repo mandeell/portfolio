@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Project Manager & Python Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981',
+                        'primary-foreground': '#ffffff',
+                        background: '#ffffff',
+                        foreground: '#0f172a',
+                        muted: '#f8fafc',
+                        'muted-foreground': '#64748b',
+                        border: '#e2e8f0',
+                        card: '#ffffff',
+                        'card-foreground': '#0f172a'
+                    },
+                    fontFamily: {
+                        'serif': ['Georgia', 'serif'],
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-background smooth-scroll">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="font-serif font-bold text-xl text-foreground">Portfolio</div>
+                <div id="mobile-menu" class="flex md:hidden gap-4">
+                        <button id="dark-mode-toggle-mobile" class="nav-link flex items-center">
+                        <i data-lucide="sun" class="w-4 h-4 dark:hidden"></i>
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    </button>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <button id="dark-mode-toggle" class="nav-link flex items-center">
+                        <i data-lucide="sun" class="w-4 h-4 dark:hidden"></i>
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    </button>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#about" class="nav-link py-2">About</a>
+                    <a href="#skills" class="nav-link py-2">Skills</a>
+                    <a href="#projects" class="nav-link py-2">Projects</a>
+                    <a href="#experience" class="nav-link py-2">Experience</a>
+                    <a href="#contact" class="nav-link py-2">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+<!-- Hero Section -->
+<section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <!-- Left side content -->
+            <div class="flex-1 text-left">
+                <h1 class="font-serif font-bold text-4xl md:text-6xl text-foreground mb-6">
+                    Project Manager & <br>
+                    Python Developer
+                </h1>
+                <p class="text-xl text-muted-foreground mb-8 leading-relaxed">
+                    Bridging the gap between technical excellence and strategic project delivery. Experienced in Flask, Django,
+                    and FastAPI with a proven track record in managing complex software projects.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="btn btn-primary btn-lg">
+                        <i data-lucide="mail" class="icon"></i>
+                        Get In Touch
+                    </a>
+                    <a href="https://github.com" target="_blank" class="btn btn-outline btn-lg">
+                        <i data-lucide="github" class="icon"></i>
+                        View GitHub
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right side image -->
+            <div class="flex-1 flex justify-end">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-primary/10 rounded-full blur-lg"></div>
+                    <img src="/IMG_3194.jpg"
+                         alt="Professional headshot" 
+                         class="relative w-128 h-128 rounded-full border-4 border-primary/20 object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif font-bold text-3xl md:text-4xl text-center mb-16">Skills & Expertise</h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Technical Skills -->
+                <div class="card">
+                    <div class="mb-4">
+                        <h3 class="flex items-center gap-2 font-serif text-xl font-bold mb-2">
+                            <i data-lucide="code" class="w-5 h-5 text-primary"></i>
+                            Software Engineering
+                        </h3>
+                        <p class="text-muted-foreground">Python frameworks and development tools</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge">Python</span>
+                        <span class="badge">Flask</span>
+                        <span class="badge">Django</span>
+                        <span class="badge">FastAPI</span>
+                        <span class="badge">REST APIs</span>
+                        <span class="badge">PostgreSQL</span>
+                        <span class="badge">Git</span>
+                        <span class="badge">Docker</span>
+                    </div>
+                </div>
+
+                <!-- Project Management Skills -->
+                <div class="card">
+                    <div class="mb-4">
+                        <h3 class="flex items-center gap-2 font-serif text-xl font-bold mb-2">
+                            <i data-lucide="users" class="w-5 h-5 text-primary"></i>
+                            Project Management
+                        </h3>
+                        <p class="text-muted-foreground">Leadership and delivery methodologies</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="badge">Agile/Scrum</span>
+                        <span class="badge">Kanban</span>
+                        <span class="badge">Stakeholder Management</span>
+                        <span class="badge">Risk Assessment</span>
+                        <span class="badge">Team Leadership</span>
+                        <span class="badge">Budget Planning</span>
+                        <span class="badge">Quality Assurance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif font-bold text-3xl md:text-4xl text-center mb-16">Featured Projects</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Flask Project -->
+                <div class="card">
+                    <div class="mb-4">
+                        <h3 class="font-serif text-xl font-bold mb-2">Flask Web Application</h3>
+                        <p class="text-muted-foreground text-sm">Full-stack web application with user authentication</p>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="badge">Flask</span>
+                            <span class="badge">SQLAlchemy</span>
+                            <span class="badge">Bootstrap</span>
+                        </div>
+                        <p class="text-sm text-muted-foreground">
+                            A comprehensive web application featuring user registration, authentication, and dynamic content management.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1">
+                            <i data-lucide="github" class="icon-sm"></i>
+                            Code
+                        </a>
+                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1">
+                            <i data-lucide="external-link" class="icon-sm"></i>
+                            Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Django Project -->
+                <div class="card">
+                    <div class="mb-4">
+                        <h3 class="font-serif text-xl font-bold mb-2">Django REST API</h3>
+                        <p class="text-muted-foreground text-sm">Scalable API with advanced features</p>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="badge">Django</span>
+                            <span class="badge">DRF</span>
+                            <span class="badge">PostgreSQL</span>
+                        </div>
+                        <p class="text-sm text-muted-foreground">
+                            RESTful API with JWT authentication, pagination, filtering, and comprehensive documentation.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1">
+                            <i data-lucide="github" class="icon-sm"></i>
+                            Code
+                        </a>
+                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1">
+                            <i data-lucide="external-link" class="icon-sm"></i>
+                            API Docs
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FastAPI Project -->
+                <div class="card">
+                    <div class="mb-4">
+                        <h3 class="font-serif text-xl font-bold mb-2">FastAPI Microservice</h3>
+                        <p class="text-muted-foreground text-sm">High-performance async API service</p>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="badge">FastAPI</span>
+                            <span class="badge">Async</span>
+                            <span class="badge">Docker</span>
+                        </div>
+                        <p class="text-sm text-muted-foreground">
+                            Modern async API with automatic OpenAPI documentation and containerized deployment.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1">
+                            <i data-lucide="github" class="icon-sm"></i>
+                            Code
+                        </a>
+                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1">
+                            <i data-lucide="external-link" class="icon-sm"></i>
+                            Live API
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif font-bold text-3xl md:text-4xl text-center mb-16">Project Management Experience</h2>
+
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold mb-1">E-commerce Platform Migration</h3>
+                            <p class="text-muted-foreground flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                6 months • Team of 8 developers
+                            </p>
+                        </div>
+                        <span class="badge">Completed</span>
+                    </div>
+                    <p class="text-muted-foreground mb-4">
+                        Led the migration of a legacy e-commerce system to a modern microservices architecture, resulting in
+                        40% improved performance and 60% reduction in deployment time.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-medium mb-2">Key Achievements:</h4>
+                            <ul class="space-y-1 text-sm text-muted-foreground">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
+                                    Zero-downtime migration
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
+                                    Delivered 2 weeks ahead of schedule
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
+                                    15% under budget
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-2">Technologies:</h4>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="badge">Django</span>
+                                <span class="badge">Docker</span>
+                                <span class="badge">Kubernetes</span>
+                                <span class="badge">PostgreSQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold mb-1">Mobile App Backend Development</h3>
+                            <p class="text-muted-foreground flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                4 months • Cross-functional team of 12
+                            </p>
+                        </div>
+                        <span class="badge">Completed</span>
+                    </div>
+                    <p class="text-muted-foreground mb-4">
+                        Managed the development of a scalable backend API for a mobile application serving 50,000+ users,
+                        coordinating between mobile, backend, and DevOps teams.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-medium mb-2">Key Achievements:</h4>
+                            <ul class="space-y-1 text-sm text-muted-foreground">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
+                                    99.9% uptime achieved
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
+                                    API response time under 200ms
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
+                                    Successful App Store launch
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-2">Technologies:</h4>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="badge">FastAPI</span>
+                                <span class="badge">Redis</span>
+                                <span class="badge">AWS</span>
+                                <span class="badge">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-serif font-bold text-3xl md:text-4xl mb-8">Let's Work Together</h2>
+            <p class="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+                Ready to bring technical expertise and project management skills to your next challenge. Let's discuss how
+                we can achieve your goals together.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <a href="mailto:nelsonokiki@gmail.com" class="btn btn-primary btn-lg">
+                    <i data-lucide="mail" class="icon"></i>
+                    Send Email
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="btn btn-outline btn-lg">
+                    <i data-lucide="linkedin" class="icon"></i>
+                    LinkedIn
+                </a>
+                <a href="https://github.com" target="_blank" class="btn btn-outline btn-lg">
+                    <i data-lucide="github" class="icon"></i>
+                    GitHub Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-border py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto text-center text-muted-foreground">
+            <p>&copy; 2025 Portfolio. Built with HTML, Tailwind CSS, and JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="first.js"></script>
+</body>
+</html>
