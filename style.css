@@ -367,7 +367,7 @@
   margin-right: 0.25rem;
 }
 .nav-link {
-  color: #64748b;
+  color: #000000;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -417,7 +417,7 @@
 }
 
 .dark .nav-link {
-  color: #cbd5e1;
+  color: #fdfdfd;
 }
 
 .dark .nav-link:hover {
