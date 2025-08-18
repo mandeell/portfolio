@@ -35,7 +35,7 @@
 </head>
 <body class="min-h-screen bg-background smooth-scroll">
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-border">
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-border nav-animate">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="font-serif font-bold text-xl text-foreground">OKIKI NELSON</div>
@@ -75,35 +75,35 @@
     </nav>
 
 <!-- Hero Section -->
-<section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+<section id="about" class="py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
     <div class="max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row items-center gap-12">
             <!-- Left side content -->
             <div class="flex-1 text-left">
-                <h1 class="font-serif font-bold text-4xl md:text-6xl text-foreground mb-6">
+                <h1 class="hero-title font-serif font-bold text-4xl md:text-6xl text-foreground mb-6 text-reveal">
                     Project Manager & <br>
-                    Python Developer
+                    <span class="gradient-animate bg-clip-text text-transparent">Python Developer</span>
                 </h1>
-                <p class="text-xl text-muted-foreground mb-8 leading-relaxed">
+                <p class="hero-subtitle text-xl text-muted-foreground mb-8 leading-relaxed">
                     Bridging the gap between technical excellence and strategic project delivery. Experienced in Flask, Django,
                     and FastAPI with a proven track record in managing complex software projects.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#contact" class="btn btn-primary btn-lg">
-                        <i data-lucide="mail" class="icon"></i>
+                <div class="hero-buttons flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="btn btn-primary btn-lg btn-animate">
+                        <i data-lucide="mail" class="icon icon-rotate"></i>
                         Get In Touch
                     </a>
-                    <a href="https://github.com" target="_blank" class="btn btn-outline btn-lg">
-                        <i data-lucide="github" class="icon"></i>
+                    <a href="https://github.com" target="_blank" class="btn btn-outline btn-lg btn-animate">
+                        <i data-lucide="github" class="icon icon-rotate"></i>
                         View GitHub
                     </a>
                 </div>
             </div>
             
             <!-- Right side image -->
-            <div class="flex-1 flex justify-end">
+            <div class="hero-image flex-1 flex justify-end">
                 <div class="relative">
-                    <div class="absolute -inset-4 bg-primary/10 rounded-full blur-lg"></div>
+                    <div class="absolute -inset-4 bg-primary/10 rounded-full blur-lg gradient-animate"></div>
                     <img src="IMG_3194.jpg"
                          alt="Professional headshot" 
                          class="relative w-128 h-128 rounded-full border-4 border-primary/20 object-cover">
@@ -116,47 +116,47 @@
     <!-- Skills Section -->
     <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
         <div class="max-w-6xl mx-auto">
-            <h2 class="font-serif font-bold text-3xl md:text-4xl text-center mb-16">Skills & Expertise</h2>
+            <h2 class="section-title font-serif font-bold text-3xl md:text-4xl text-center mb-16 animate-on-scroll">Skills & Expertise</h2>
 
             <div class="grid md:grid-cols-2 gap-12">
                 <!-- Technical Skills -->
-                <div class="card">
+                <div class="card card-animate">
                     <div class="mb-4">
                         <h3 class="flex items-center gap-2 font-serif text-xl font-bold mb-2">
-                            <i data-lucide="code" class="w-5 h-5 text-primary"></i>
+                            <i data-lucide="code" class="w-5 h-5 text-primary icon-rotate"></i>
                             Software Engineering
                         </h3>
                         <p class="text-muted-foreground">Python frameworks and development tools</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <span class="badge">Python</span>
-                        <span class="badge">Flask</span>
-                        <span class="badge">Django</span>
-                        <span class="badge">FastAPI</span>
-                        <span class="badge">REST APIs</span>
-                        <span class="badge">PostgreSQL</span>
-                        <span class="badge">Git</span>
-                        <span class="badge">Docker</span>
+                        <span class="badge badge-animate">Python</span>
+                        <span class="badge badge-animate">Flask</span>
+                        <span class="badge badge-animate">Django</span>
+                        <span class="badge badge-animate">FastAPI</span>
+                        <span class="badge badge-animate">REST APIs</span>
+                        <span class="badge badge-animate">PostgreSQL</span>
+                        <span class="badge badge-animate">Git</span>
+                        <span class="badge badge-animate">Docker</span>
                     </div>
                 </div>
 
                 <!-- Project Management Skills -->
-                <div class="card">
+                <div class="card card-animate">
                     <div class="mb-4">
                         <h3 class="flex items-center gap-2 font-serif text-xl font-bold mb-2">
-                            <i data-lucide="users" class="w-5 h-5 text-primary"></i>
+                            <i data-lucide="users" class="w-5 h-5 text-primary icon-rotate"></i>
                             Project Management
                         </h3>
                         <p class="text-muted-foreground">Leadership and delivery methodologies</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <span class="badge">Agile/Scrum</span>
-                        <span class="badge">Kanban</span>
-                        <span class="badge">Stakeholder Management</span>
-                        <span class="badge">Risk Assessment</span>
-                        <span class="badge">Team Leadership</span>
-                        <span class="badge">Budget Planning</span>
-                        <span class="badge">Quality Assurance</span>
+                        <span class="badge badge-animate">Agile/Scrum</span>
+                        <span class="badge badge-animate">Kanban</span>
+                        <span class="badge badge-animate">Stakeholder Management</span>
+                        <span class="badge badge-animate">Risk Assessment</span>
+                        <span class="badge badge-animate">Team Leadership</span>
+                        <span class="badge badge-animate">Budget Planning</span>
+                        <span class="badge badge-animate">Quality Assurance</span>
                     </div>
                 </div>
             </div>
@@ -166,11 +166,11 @@
     <!-- Projects Section -->
     <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
-            <h2 class="font-serif font-bold text-3xl md:text-4xl text-center mb-16">Featured Projects</h2>
+            <h2 class="section-title font-serif font-bold text-3xl md:text-4xl text-center mb-16 animate-on-scroll">Featured Projects</h2>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Flask Project -->
-                <div class="card">
+                <div class="card card-animate">
                     <div class="mb-4">
                         <h3 class="font-serif text-xl font-bold mb-2">Flask Web Application</h3>
                         <p class="text-muted-foreground text-sm">Full-stack web application with user authentication</p>
@@ -186,19 +186,19 @@
                         </p>
                     </div>
                     <div class="flex gap-2">
-                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1">
-                            <i data-lucide="github" class="icon-sm"></i>
+                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1 btn-animate">
+                            <i data-lucide="github" class="icon-sm icon-rotate"></i>
                             Code
                         </a>
-                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1">
-                            <i data-lucide="external-link" class="icon-sm"></i>
+                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1 btn-animate">
+                            <i data-lucide="external-link" class="icon-sm icon-rotate"></i>
                             Live Demo
                         </a>
                     </div>
                 </div>
 
                 <!-- Django Project -->
-                <div class="card">
+                <div class="card card-animate">
                     <div class="mb-4">
                         <h3 class="font-serif text-xl font-bold mb-2">Django REST API</h3>
                         <p class="text-muted-foreground text-sm">Scalable API with advanced features</p>
@@ -214,19 +214,19 @@
                         </p>
                     </div>
                     <div class="flex gap-2">
-                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1">
-                            <i data-lucide="github" class="icon-sm"></i>
+                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1 btn-animate">
+                            <i data-lucide="github" class="icon-sm icon-rotate"></i>
                             Code
                         </a>
-                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1">
-                            <i data-lucide="external-link" class="icon-sm"></i>
+                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1 btn-animate">
+                            <i data-lucide="external-link" class="icon-sm icon-rotate"></i>
                             API Docs
                         </a>
                     </div>
                 </div>
 
                 <!-- FastAPI Project -->
-                <div class="card">
+                <div class="card card-animate">
                     <div class="mb-4">
                         <h3 class="font-serif text-xl font-bold mb-2">FastAPI Microservice</h3>
                         <p class="text-muted-foreground text-sm">High-performance async API service</p>
@@ -242,12 +242,12 @@
                         </p>
                     </div>
                     <div class="flex gap-2">
-                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1">
-                            <i data-lucide="github" class="icon-sm"></i>
+                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1 btn-animate">
+                            <i data-lucide="github" class="icon-sm icon-rotate"></i>
                             Code
                         </a>
-                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1">
-                            <i data-lucide="external-link" class="icon-sm"></i>
+                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1 btn-animate">
+                            <i data-lucide="external-link" class="icon-sm icon-rotate"></i>
                             Live API
                         </a>
                     </div>

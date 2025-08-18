@@ -35,7 +35,7 @@ window.addEventListener("scroll", () => {
   }
 });
 
-// Add intersection observer for fade-in animations
+// Enhanced intersection observer for scroll animations
 const observerOptions = {
   threshold: 0.1,
   rootMargin: "0px 0px -50px 0px",
@@ -44,18 +44,53 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
+      // Add animate class for scroll-triggered animations
+      if (entry.target.classList.contains('animate-on-scroll')) {
+        entry.target.classList.add('animate');
+      }
+      if (entry.target.classList.contains('card-animate')) {
+        entry.target.classList.add('animate');
+      }
+      // Legacy animation support
       entry.target.style.opacity = "1";
       entry.target.style.transform = "translateY(0)";
     }
   });
 }, observerOptions);
 
-// Observe all cards and sections for animations
-document.querySelectorAll(".card, section").forEach((el) => {
-  el.style.opacity = "0";
-  el.style.transform = "translateY(20px)";
-  el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+// Observe elements for scroll animations
+document.querySelectorAll(".animate-on-scroll, .card-animate, .card, section").forEach((el) => {
+  // Don't override existing styles for elements with animation classes
+  if (!el.classList.contains('animate-on-scroll') && !el.classList.contains('card-animate')) {
+    el.style.opacity = "0";
+    el.style.transform = "translateY(20px)";
+    el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+  }
   observer.observe(el);
+});
+
+// Badge animation trigger
+const badgeObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const badges = entry.target.querySelectorAll('.badge-animate');
+      badges.forEach((badge, index) => {
+        setTimeout(() => {
+          badge.style.animationPlayState = 'running';
+        }, index * 100);
+      });
+    }
+  });
+}, observerOptions);
+
+// Observe sections containing badges
+document.querySelectorAll('#skills, #projects').forEach((section) => {
+  badgeObserver.observe(section);
+});
+
+// Initially pause badge animations
+document.querySelectorAll('.badge-animate').forEach((badge) => {
+  badge.style.animationPlayState = 'paused';
 });
 
 
