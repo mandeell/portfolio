@@ -367,7 +367,7 @@
   margin-right: 0.25rem;
 }
 .nav-link {
-  color: #ffffff;
+  color: #64748b;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -414,4 +414,12 @@
 
 .dark .border-border {
   border-color: #334155;
+}
+
+.dark .nav-link {
+  color: #cbd5e1;
+}
+
+.dark .nav-link:hover {
+  color: #10b981;
 }
