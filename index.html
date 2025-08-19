@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Project Manager & Python Developer</title>
+    <title>Nelson Okiki - Full-Stack Python Developer | Flask • Django • FastAPI</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,49 +11,75 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#10b981',
-                        'primary-foreground': '#ffffff',
-                        background: '#ffffff',
-                        foreground: '#0f172a',
-                        muted: '#f8fafc',
-                        'muted-foreground': '#64748b',
-                        border: '#e2e8f0',
-                        card: '#ffffff',
-                        'card-foreground': '#0f172a'
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        accent: '#f59e0b',
+                        dark: '#0f172a',
+                        'dark-secondary': '#1e293b',
+                        'dark-accent': '#334155'
                     },
                     fontFamily: {
-                        'serif': ['Georgia', 'serif'],
+                        'mono': ['JetBrains Mono', 'Fira Code', 'monospace'],
                         'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'typing': 'typing 3.5s steps(40, end), blink-caret .75s step-end infinite',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'bounce-in': 'bounceIn 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite'
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen bg-background smooth-scroll">
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-dark dark:to-dark-secondary transition-all duration-300">
+    
+    <!-- Floating Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute top-3/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-float" style="animation-delay: -2s;"></div>
+        <div class="absolute top-1/2 left-3/4 w-48 h-48 bg-accent/10 rounded-full blur-3xl animate-float" style="animation-delay: -4s;"></div>
+    </div>
+
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-border nav-animate">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-dark/80 backdrop-blur-lg border-b border-gray-200/20 dark:border-gray-700/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <div class="font-serif font-bold text-xl text-foreground">OKIKI NELSON</div>
-                <div class="hidden md:flex space-x-8">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">N</span>
+                    </div>
+                    <span class="font-bold text-xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        Nelson Okiki
+                    </span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
                     <a href="#about" class="nav-link">About</a>
-                    <a href="#skills" class="nav-link">Skills</a>
                     <a href="#projects" class="nav-link">Projects</a>
-                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#resume" class="nav-link">Resume</a>
                     <a href="#contact" class="nav-link">Contact</a>
-                    <button id="dark-mode-toggle" class="nav-link flex items-center">
-                        <i data-lucide="sun" class="w-4 h-4 dark:hidden"></i>
-                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-dark-accent hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                        <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
                     </button>
                 </div>
-                <div class="flex md:hidden items-center gap-4">
-                    <button id="dark-mode-toggle-mobile" class="nav-link flex items-center">
-                        <i data-lucide="sun" class="w-4 h-4 dark:hidden"></i>
-                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-gray-100 dark:bg-dark-accent">
+                        <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
                     </button>
                     <button id="mobile-menu-btn" class="p-2">
                         <i data-lucide="menu" class="w-6 h-6"></i>
@@ -64,99 +90,241 @@
             <!-- Mobile Menu -->
             <div id="mobile-menu" class="hidden md:hidden pb-4">
                 <div class="flex flex-col space-y-2">
+                    <a href="#home" class="nav-link py-2">Home</a>
                     <a href="#about" class="nav-link py-2">About</a>
-                    <a href="#skills" class="nav-link py-2">Skills</a>
                     <a href="#projects" class="nav-link py-2">Projects</a>
-                    <a href="#experience" class="nav-link py-2">Experience</a>
+                    <a href="#skills" class="nav-link py-2">Skills</a>
+                    <a href="#resume" class="nav-link py-2">Resume</a>
                     <a href="#contact" class="nav-link py-2">Contact</a>
                 </div>
             </div>
         </div>
     </nav>
 
-<!-- Hero Section -->
-<section id="about" class="py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-    <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row items-center gap-12">
-            <!-- Left side content -->
-            <div class="flex-1 text-left">
-                <h1 class="hero-title font-serif font-bold text-4xl md:text-6xl text-foreground mb-6 text-reveal">
-                    Project Manager & <br>
-                    <span class="gradient-animate bg-clip-text text-transparent">Python Developer</span>
-                </h1>
-                <p class="hero-subtitle text-xl text-muted-foreground mb-8 leading-relaxed">
-                    Bridging the gap between technical excellence and strategic project delivery. Experienced in Flask, Django,
-                    and FastAPI with a proven track record in managing complex software projects.
-                </p>
-                <div class="hero-buttons flex flex-col sm:flex-row gap-4">
-                    <a href="#contact" class="btn btn-primary btn-lg btn-animate">
-                        <i data-lucide="mail" class="icon icon-rotate"></i>
-                        Get In Touch
-                    </a>
-                    <a href="https://github.com" target="_blank" class="btn btn-outline btn-lg btn-animate">
-                        <i data-lucide="github" class="icon icon-rotate"></i>
-                        View GitHub
-                    </a>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <div class="mb-6">
+                        <span class="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4 animate-bounce-in">
+                            👋 Hello, I'm Nelson
+                        </span>
+                        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-6">
+                            <span class="block">Full-Stack</span>
+                            <span class="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent animate-glow">
+                                Python Developer
+                            </span>
+                        </h1>
+                        <div class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-2">
+                            <span class="font-mono">Specializing in </span>
+                            <span id="typing-text" class="font-mono font-semibold text-primary"></span>
+                            <span class="animate-pulse">|</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl">
+                        Crafting robust, scalable web applications with Flask, Django, and FastAPI. 
+                        Passionate about clean code, modern architecture, and delivering exceptional user experiences.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#projects" class="btn-primary group">
+                            <i data-lucide="code" class="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform"></i>
+                            View My Work
+                        </a>
+                        <a href="#resume" class="btn-secondary group">
+                            <i data-lucide="download" class="w-5 h-5 mr-2 group-hover:translate-y-1 transition-transform"></i>
+                            Download CV
+                        </a>
+                        <a href="https://github.com/mandeell" target="_blank" class="btn-outline group">
+                            <i data-lucide="github" class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform"></i>
+                            GitHub
+                        </a>
+                    </div>
                 </div>
-            </div>
-            
-            <!-- Right side image -->
-            <div class="hero-image flex-1 flex justify-end">
+                
+                <!-- Right Content - Interactive Code Block -->
                 <div class="relative">
-                    <div class="absolute -inset-4 bg-primary/10 rounded-full blur-lg gradient-animate"></div>
-                    <img src="IMG_3194.jpg"
-                         alt="Professional headshot" 
-                         class="relative w-128 h-128 rounded-full border-4 border-primary/20 object-cover">
+                    <div class="bg-gray-900 dark:bg-black rounded-2xl p-6 shadow-2xl border border-gray-700">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span class="text-gray-400 text-sm ml-4">nelson_portfolio.py</span>
+                        </div>
+                        <div class="font-mono text-sm">
+                            <div class="text-gray-500"># Nelson's Python Expertise</div>
+                            <div class="text-blue-400">from</div> <div class="text-yellow-300">flask</div> <div class="text-blue-400">import</div> <div class="text-white">Flask, render_template</div>
+                            <div class="text-blue-400">from</div> <div class="text-yellow-300">django.shortcuts</div> <div class="text-blue-400">import</div> <div class="text-white">render</div>
+                            <div class="text-blue-400">from</div> <div class="text-yellow-300">fastapi</div> <div class="text-blue-400">import</div> <div class="text-white">FastAPI</div>
+                            <br>
+                            <div class="text-blue-400">class</div> <div class="text-green-400">PythonDeveloper</div><div class="text-white">:</div>
+                            <div class="ml-4 text-blue-400">def</div> <div class="text-green-400">__init__</div><div class="text-white">(self):</div>
+                            <div class="ml-8 text-white">self.name = </div><div class="text-yellow-300">"Nelson Okiki"</div>
+                            <div class="ml-8 text-white">self.skills = [</div><div class="text-yellow-300">"Flask"</div><div class="text-white">, </div><div class="text-yellow-300">"Django"</div><div class="text-white">, </div><div class="text-yellow-300">"FastAPI"</div><div class="text-white">]</div>
+                            <div class="ml-8 text-white">self.passion = </div><div class="text-yellow-300">"Building Amazing Web Apps"</div>
+                            <br>
+                            <div class="ml-4 text-blue-400">def</div> <div class="text-green-400">create_magic</div><div class="text-white">(self):</div>
+                            <div class="ml-8 text-blue-400">return</div> <div class="text-yellow-300">"🚀 Innovative Solutions"</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Tech Icons -->
+                    <div class="absolute -top-4 -right-4 w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center animate-float shadow-lg">
+                        <i data-lucide="database" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center animate-float shadow-lg" style="animation-delay: -1s;">
+                        <i data-lucide="server" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div class="absolute top-1/2 -right-8 w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center animate-float shadow-lg" style="animation-delay: -2s;">
+                        <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="section-title font-serif font-bold text-3xl md:text-4xl text-center mb-16 animate-on-scroll">Skills & Expertise</h2>
-
-            <div class="grid md:grid-cols-2 gap-12">
-                <!-- Technical Skills -->
-                <div class="card card-animate">
-                    <div class="mb-4">
-                        <h3 class="flex items-center gap-2 font-serif text-xl font-bold mb-2">
-                            <i data-lucide="code" class="w-5 h-5 text-primary icon-rotate"></i>
-                            Software Engineering
-                        </h3>
-                        <p class="text-muted-foreground">Python frameworks and development tools</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="badge badge-animate">Python</span>
-                        <span class="badge badge-animate">Flask</span>
-                        <span class="badge badge-animate">Django</span>
-                        <span class="badge badge-animate">FastAPI</span>
-                        <span class="badge badge-animate">REST APIs</span>
-                        <span class="badge badge-animate">PostgreSQL</span>
-                        <span class="badge badge-animate">Git</span>
-                        <span class="badge badge-animate">Docker</span>
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-dark-secondary/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    About Me
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Passionate Python developer with expertise in building scalable web applications
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="prose prose-lg dark:prose-invert">
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                            I'm a dedicated Python web developer with a passion for creating robust, scalable applications. 
+                            My journey in web development has led me to master the three pillars of Python web frameworks: 
+                            <strong>Flask</strong>, <strong>Django</strong>, and <strong>FastAPI</strong>.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                            I believe in writing clean, maintainable code and following best practices. Whether it's building 
+                            RESTful APIs, implementing authentication systems, or creating full-stack applications, I approach 
+                            each project with attention to detail and a focus on user experience.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, 
+                            or sharing knowledge with the developer community.
+                        </p>
                     </div>
                 </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="stat-card">
+                        <div class="text-3xl font-bold text-primary mb-2">3+</div>
+                        <div class="text-gray-600 dark:text-gray-300">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-3xl font-bold text-secondary mb-2">9+</div>
+                        <div class="text-gray-600 dark:text-gray-300">Projects Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-3xl font-bold text-accent mb-2">3</div>
+                        <div class="text-gray-600 dark:text-gray-300">Frameworks Mastered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-3xl font-bold text-primary mb-2">100%</div>
+                        <div class="text-gray-600 dark:text-gray-300">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <!-- Project Management Skills -->
-                <div class="card card-animate">
-                    <div class="mb-4">
-                        <h3 class="flex items-center gap-2 font-serif text-xl font-bold mb-2">
-                            <i data-lucide="users" class="w-5 h-5 text-primary icon-rotate"></i>
-                            Project Management
-                        </h3>
-                        <p class="text-muted-foreground">Leadership and delivery methodologies</p>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    Technical Skills
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">
+                    Technologies I work with to bring ideas to life
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Python Frameworks -->
+                <div class="skill-category">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                            <i data-lucide="code" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Python Frameworks</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 dark:text-gray-300">Flask</span>
+                                <span class="text-gray-500">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 dark:text-gray-300">Django</span>
+                                <span class="text-gray-500">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700 dark:text-gray-300">FastAPI</span>
+                                <span class="text-gray-500">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Database & Tools -->
+                <div class="skill-category">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                            <i data-lucide="database" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Database & Tools</h3>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <span class="badge badge-animate">Agile/Scrum</span>
-                        <span class="badge badge-animate">Kanban</span>
-                        <span class="badge badge-animate">Stakeholder Management</span>
-                        <span class="badge badge-animate">Risk Assessment</span>
-                        <span class="badge badge-animate">Team Leadership</span>
-                        <span class="badge badge-animate">Budget Planning</span>
-                        <span class="badge badge-animate">Quality Assurance</span>
+                        <span class="tech-badge">PostgreSQL</span>
+                        <span class="tech-badge">SQLite</span>
+                        <span class="tech-badge">MongoDB</span>
+                        <span class="tech-badge">Redis</span>
+                        <span class="tech-badge">Docker</span>
+                        <span class="tech-badge">Git</span>
+                    </div>
+                </div>
+                
+                <!-- Frontend -->
+                <div class="skill-category">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center mr-4">
+                            <i data-lucide="palette" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Bootstrap</span>
+                        <span class="tech-badge">Tailwind CSS</span>
+                        <span class="tech-badge">Jinja2</span>
                     </div>
                 </div>
             </div>
@@ -164,229 +332,376 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="section-title font-serif font-bold text-3xl md:text-4xl text-center mb-16 animate-on-scroll">Featured Projects</h2>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Flask Project -->
-                <div class="card card-animate">
-                    <div class="mb-4">
-                        <h3 class="font-serif text-xl font-bold mb-2">Flask Web Application</h3>
-                        <p class="text-muted-foreground text-sm">Full-stack web application with user authentication</p>
-                    </div>
-                    <div class="mb-4">
-                        <div class="flex flex-wrap gap-1 mb-3">
-                            <span class="badge">Flask</span>
-                            <span class="badge">SQLAlchemy</span>
-                            <span class="badge">Bootstrap</span>
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-dark-secondary/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    My Work
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">
+                    A showcase of my Python web development projects
+                </p>
+            </div>
+            
+            <!-- Featured Project -->
+            <div class="mb-16">
+                <div class="bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 rounded-3xl p-8 md:p-12">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium mr-3">Featured</span>
+                                <span class="text-primary font-semibold">Flask • SQLAlchemy • Authentication</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                                Mandel Blog Platform
+                            </h3>
+                            <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                                A complete blog application built with Flask featuring user authentication, secure routes, 
+                                CRUD operations, and a clean, responsive interface. This project demonstrates my expertise 
+                                in building full-stack web applications with proper security measures.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="https://github.com/mandeell/Mandel_Blog_Complete" target="_blank" class="btn-primary group">
+                                    <i data-lucide="github" class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform"></i>
+                                    View Code
+                                </a>
+                                <a href="#" class="btn-outline group">
+                                    <i data-lucide="external-link" class="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform"></i>
+                                    Live Demo
+                                </a>
+                            </div>
                         </div>
-                        <p class="text-sm text-muted-foreground">
-                            A comprehensive web application featuring user registration, authentication, and dynamic content management.
-                        </p>
+                        <div class="relative">
+                            <div class="bg-gray-900 dark:bg-black rounded-2xl p-6 shadow-2xl">
+                                <div class="flex items-center space-x-2 mb-4">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">blog_app.py</span>
+                                </div>
+                                <div class="font-mono text-sm space-y-1">
+                                    <div class="text-gray-500"># Flask Blog Application</div>
+                                    <div><span class="text-blue-400">from</span> <span class="text-yellow-300">flask</span> <span class="text-blue-400">import</span> <span class="text-white">Flask, render_template</span></div>
+                                    <div><span class="text-blue-400">from</span> <span class="text-yellow-300">flask_sqlalchemy</span> <span class="text-blue-400">import</span> <span class="text-white">SQLAlchemy</span></div>
+                                    <div><span class="text-blue-400">from</span> <span class="text-yellow-300">flask_login</span> <span class="text-blue-400">import</span> <span class="text-white">LoginManager</span></div>
+                                    <br>
+                                    <div><span class="text-white">app = </span><span class="text-green-400">Flask</span><span class="text-white">(</span><span class="text-yellow-300">__name__</span><span class="text-white">)</span></div>
+                                    <div><span class="text-white">db = </span><span class="text-green-400">SQLAlchemy</span><span class="text-white">(app)</span></div>
+                                    <br>
+                                    <div><span class="text-blue-400">@app.route</span><span class="text-white">(</span><span class="text-yellow-300">'/blog'</span><span class="text-white">)</span></div>
+                                    <div><span class="text-blue-400">def</span> <span class="text-green-400">blog</span><span class="text-white">():</span></div>
+                                    <div class="ml-4"><span class="text-blue-400">return</span> <span class="text-green-400">render_template</span><span class="text-white">(</span><span class="text-yellow-300">'blog.html'</span><span class="text-white">)</span></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex gap-2">
-                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1 btn-animate">
-                            <i data-lucide="github" class="icon-sm icon-rotate"></i>
-                            Code
-                        </a>
-                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1 btn-animate">
-                            <i data-lucide="external-link" class="icon-sm icon-rotate"></i>
-                            Live Demo
-                        </a>
+                </div>
+            </div>
+
+            <!-- Other Projects Grid -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Django Blog -->
+                <div class="group bg-white dark:bg-dark-accent rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="globe" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Django Blog Platform</h3>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Web Application</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <a href="https://github.com/mandeell/mandel_django_blog" target="_blank" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Modern blog platform with Django featuring admin panel, user management, and responsive design.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">Django</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm">PostgreSQL</span>
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm">Bootstrap</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Django Project -->
-                <div class="card card-animate">
-                    <div class="mb-4">
-                        <h3 class="font-serif text-xl font-bold mb-2">Django REST API</h3>
-                        <p class="text-muted-foreground text-sm">Scalable API with advanced features</p>
-                    </div>
-                    <div class="mb-4">
-                        <div class="flex flex-wrap gap-1 mb-3">
-                            <span class="badge">Django</span>
-                            <span class="badge">DRF</span>
-                            <span class="badge">PostgreSQL</span>
+                <!-- Hotel Booking -->
+                <div class="group bg-white dark:bg-dark-accent rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="hotel" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Hotel Booking System</h3>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Full-Stack Application</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <a href="https://github.com/mandeell/hotel_booking" target="_blank" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
                         </div>
-                        <p class="text-sm text-muted-foreground">
-                            RESTful API with JWT authentication, pagination, filtering, and comprehensive documentation.
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Comprehensive booking system with room management, reservations, and payment integration.
                         </p>
-                    </div>
-                    <div class="flex gap-2">
-                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1 btn-animate">
-                            <i data-lucide="github" class="icon-sm icon-rotate"></i>
-                            Code
-                        </a>
-                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1 btn-animate">
-                            <i data-lucide="external-link" class="icon-sm icon-rotate"></i>
-                            API Docs
-                        </a>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm">HTML/CSS</span>
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">JavaScript</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- FastAPI Project -->
-                <div class="card card-animate">
-                    <div class="mb-4">
-                        <h3 class="font-serif text-xl font-bold mb-2">FastAPI Microservice</h3>
-                        <p class="text-muted-foreground text-sm">High-performance async API service</p>
-                    </div>
-                    <div class="mb-4">
-                        <div class="flex flex-wrap gap-1 mb-3">
-                            <span class="badge">FastAPI</span>
-                            <span class="badge">Async</span>
-                            <span class="badge">Docker</span>
+                <!-- Flask Auth App -->
+                <div class="group bg-white dark:bg-dark-accent rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-orange-600 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Flask Authentication</h3>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Security System</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <a href="https://github.com/mandeell/flask_auth_app" target="_blank" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
                         </div>
-                        <p class="text-sm text-muted-foreground">
-                            Modern async API with automatic OpenAPI documentation and containerized deployment.
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Secure authentication system with login/logout, password hashing, and session management.
                         </p>
-                    </div>
-                    <div class="flex gap-2">
-                        <a href="https://github.com" target="_blank" class="btn btn-outline btn-sm flex-1 btn-animate">
-                            <i data-lucide="github" class="icon-sm icon-rotate"></i>
-                            Code
-                        </a>
-                        <a href="#" target="_blank" class="btn btn-primary btn-sm flex-1 btn-animate">
-                            <i data-lucide="external-link" class="icon-sm icon-rotate"></i>
-                            Live API
-                        </a>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm">Flask</span>
+                            <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-full text-sm">Flask-Login</span>
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">Security</span>
+                        </div>
                     </div>
                 </div>
+
+                <!-- KodeCamp Tasks -->
+                <div class="group bg-white dark:bg-dark-accent rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="code-2" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Python Challenges</h3>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">KodeCamp Projects</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <a href="https://github.com/mandeell/KodeCampTask5" target="_blank" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Collection of Python programming challenges demonstrating problem-solving and algorithmic thinking.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm">Algorithms</span>
+                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Projects Button -->
+            <div class="text-center mt-12">
+                <a href="https://github.com/mandeell" target="_blank" class="btn-outline group inline-flex items-center text-lg px-8 py-4">
+                    <i data-lucide="github" class="w-6 h-6 mr-3 group-hover:scale-110 transition-transform"></i>
+                    View All Projects on GitHub
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="font-serif font-bold text-3xl md:text-4xl text-center mb-16">Project Management Experience</h2>
-
-            <div class="space-y-8">
-                <!-- Project 1 -->
-                <div class="card">
-                    <div class="flex items-start justify-between mb-4">
-                        <div>
-                            <h3 class="font-serif text-xl font-bold mb-1">E-commerce Platform Migration</h3>
-                            <p class="text-muted-foreground flex items-center gap-2">
-                                <i data-lucide="calendar" class="w-4 h-4"></i>
-                                6 months • Team of 8 developers
-                            </p>
+    <!-- Resume Section -->
+    <section id="resume" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    Resume
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">
+                    My professional journey and qualifications
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Experience -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i data-lucide="briefcase" class="w-6 h-6 mr-3 text-primary"></i>
+                        Experience
+                    </h3>
+                    <div class="space-y-8">
+                        <div class="resume-item">
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-primary rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Python Web Developer</h4>
+                                    <p class="text-primary font-medium">Freelance • 2022 - Present</p>
+                                    <p class="text-gray-600 dark:text-gray-300 mt-2">
+                                        Developing custom web applications using Flask, Django, and FastAPI. 
+                                        Specialized in building RESTful APIs, authentication systems, and database integration.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                        <span class="badge">Completed</span>
-                    </div>
-                    <p class="text-muted-foreground mb-4">
-                        Led the migration of a legacy e-commerce system to a modern microservices architecture, resulting in
-                        40% improved performance and 60% reduction in deployment time.
-                    </p>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <h4 class="font-medium mb-2">Key Achievements:</h4>
-                            <ul class="space-y-1 text-sm text-muted-foreground">
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
-                                    Zero-downtime migration
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
-                                    Delivered 2 weeks ahead of schedule
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
-                                    15% under budget
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-medium mb-2">Technologies:</h4>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="badge">Django</span>
-                                <span class="badge">Docker</span>
-                                <span class="badge">Kubernetes</span>
-                                <span class="badge">PostgreSQL</span>
+                        
+                        <div class="resume-item">
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-secondary rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Backend Developer</h4>
+                                    <p class="text-secondary font-medium">KodeCamp • 2024</p>
+                                    <p class="text-gray-600 dark:text-gray-300 mt-2">
+                                        Completed intensive Python programming bootcamp, working on various projects 
+                                        and challenges to strengthen problem-solving and development skills.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Project 2 -->
-                <div class="card">
-                    <div class="flex items-start justify-between mb-4">
-                        <div>
-                            <h3 class="font-serif text-xl font-bold mb-1">Mobile App Backend Development</h3>
-                            <p class="text-muted-foreground flex items-center gap-2">
-                                <i data-lucide="calendar" class="w-4 h-4"></i>
-                                4 months • Cross-functional team of 12
-                            </p>
+                
+                <!-- Education & Certifications -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-8 flex items-center">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 mr-3 text-primary"></i>
+                        Education & Skills
+                    </h3>
+                    <div class="space-y-8">
+                        <div class="resume-item">
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-accent rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Python Web Development</h4>
+                                    <p class="text-accent font-medium">Self-Taught • 2021 - Present</p>
+                                    <p class="text-gray-600 dark:text-gray-300 mt-2">
+                                        Mastered Flask, Django, and FastAPI through hands-on projects and continuous learning.
+                                        Built multiple full-stack applications with modern development practices.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                        <span class="badge">Completed</span>
-                    </div>
-                    <p class="text-muted-foreground mb-4">
-                        Managed the development of a scalable backend API for a mobile application serving 50,000+ users,
-                        coordinating between mobile, backend, and DevOps teams.
-                    </p>
-                    <div class="grid md:grid-cols-2 gap-4">
-                        <div>
-                            <h4 class="font-medium mb-2">Key Achievements:</h4>
-                            <ul class="space-y-1 text-sm text-muted-foreground">
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
-                                    99.9% uptime achieved
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
-                                    API response time under 200ms
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check-circle" class="w-3 h-3 text-primary"></i>
-                                    Successful App Store launch
-                                </li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-medium mb-2">Technologies:</h4>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="badge">FastAPI</span>
-                                <span class="badge">Redis</span>
-                                <span class="badge">AWS</span>
-                                <span class="badge">MongoDB</span>
+                        
+                        <div class="resume-item">
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-primary rounded-full mt-2 mr-4 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Core Competencies</h4>
+                                    <div class="mt-3 grid grid-cols-2 gap-2">
+                                        <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">Flask Development</span>
+                                        <span class="text-sm bg-secondary/10 text-secondary px-3 py-1 rounded-full">Django Framework</span>
+                                        <span class="text-sm bg-accent/10 text-accent px-3 py-1 rounded-full">FastAPI</span>
+                                        <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">REST APIs</span>
+                                        <span class="text-sm bg-secondary/10 text-secondary px-3 py-1 rounded-full">Database Design</span>
+                                        <span class="text-sm bg-accent/10 text-accent px-3 py-1 rounded-full">Authentication</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+            
+            <!-- Download CV Button -->
+            <div class="text-center mt-12">
+                <a href="#" id="download-cv" class="btn-primary group inline-flex items-center text-lg px-8 py-4">
+                    <i data-lucide="download" class="w-6 h-6 mr-3 group-hover:translate-y-1 transition-transform"></i>
+                    Download Full Resume (PDF)
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="font-serif font-bold text-3xl md:text-4xl mb-8">Let's Work Together</h2>
-            <p class="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-                Ready to bring technical expertise and project management skills to your next challenge. Let's discuss how
-                we can achieve your goals together.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="mailto:nelsonokiki@gmail.com" class="btn btn-primary btn-lg">
-                    <i data-lucide="mail" class="icon"></i>
-                    Send Email
-                </a>
-                <a href="https://linkedin.com" target="_blank" class="btn btn-outline btn-lg">
-                    <i data-lucide="linkedin" class="icon"></i>
-                    LinkedIn
-                </a>
-                <a href="https://github.com" target="_blank" class="btn btn-outline btn-lg">
-                    <i data-lucide="github" class="icon"></i>
-                    GitHub Profile
-                </a>
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-dark-secondary/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    Let's Work Together
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300">
+                    Ready to bring your Python web project to life?
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-8">Get In Touch</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                <i data-lucide="mail" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-900 dark:text-white font-medium">Email</p>
+                                <a href="mailto:nelsonokiki@gmail.com" class="text-primary hover:underline">nelsonokiki@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mr-4">
+                                <i data-lucide="github" class="w-6 h-6 text-secondary"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-900 dark:text-white font-medium">GitHub</p>
+                                <a href="https://github.com/mandeell" target="_blank" class="text-secondary hover:underline">github.com/mandeell</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mr-4">
+                                <i data-lucide="twitter" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-900 dark:text-white font-medium">Twitter</p>
+                                <a href="https://twitter.com/Hon_okiki" target="_blank" class="text-accent hover:underline">@Hon_okiki</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-border py-8 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto text-center text-muted-foreground">
-            <p>&copy; 2025 Portfolio. Built with HTML, Tailwind CSS, and JavaScript.</p>
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 bg-gray-900 dark:bg-black text-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <p>&copy; 2025 Nelson Okiki. Built with passion using HTML, CSS, and JavaScript.</p>
+            <p class="text-gray-400 mt-2">Python Web Developer • Flask • Django • FastAPI</p>
         </div>
     </footer>
 
